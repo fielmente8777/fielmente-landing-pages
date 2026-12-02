@@ -3,6 +3,7 @@ export const GTM_ID = "GTM-WQ5LPRNM";
 
 export const PHONE = "+919501868775";
 export const PHONE_DISPLAY = "+91 95018 68775";
+export const WHATSAPP = "15558476687";
 export const EMAIL = "sachin@fielmente.com";
 export const ADDRESS = "Suncity Success Tower, Golf Course Ext Rd, Sector 65, Gurugram";
 
@@ -24,12 +25,12 @@ function encode(text: string) {
 }
 
 export function whatsappUrl(topic: string) {
-  return `https://wa.me/${PHONE.slice(1)}?text=${encode(`Hi Fielmente, I'm interested in ${topic}. Can we talk?`)}`;
+  return `https://wa.me/${WHATSAPP}?text=${encode(`Hi Fielmente, I'm interested in ${topic}. Can we talk?`)}`;
 }
 
 /** WhatsApp hand-off shown after a lead is saved. */
 export function whatsappFollowUpUrl(pageName: string, name: string, phone: string, email: string) {
-  return `https://wa.me/${PHONE.slice(1)}?text=${encode(
+  return `https://wa.me/${WHATSAPP}?text=${encode(
     `Hi Fielmente, I just requested a free consultation on ${pageName}.\nName: ${name}\nPhone: ${phone}\nEmail: ${email}`,
   )}`;
 }

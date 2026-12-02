@@ -119,7 +119,7 @@ const ThankUPopUp = () => {
                 <ArrowIcon2 />
               </span>
               <Link
-                href={`https://wa.me/${contacts.phone_1.replace(/\s+/g, "")}`}
+                href={`https://wa.me/${contacts.whatsapp.replace(/\D/g, "")}`}
               >
                 <WhatsAppIcon2 />
               </Link>

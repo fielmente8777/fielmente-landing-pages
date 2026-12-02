@@ -4,15 +4,16 @@ export const WhatsAppEmbeddedMessage =
 export const contacts = {
   email_1: "sachin@fielmente.com",
   phone_1: "+91 95018 68775",
+  whatsapp: "+15558476687",
   email: ["sachin@fielmente.com"],
   phone: [
     // "+91 81789 39108",
     "+91 95018 68775",
   ],
   WhatsAppCta:
-    "https://wa.me/+919501868775?text=Hello%20I%20would%20like%20to%20know%20more%20about%20Fielmente%20Hospitality%20Marketing%20Agency",
+    "https://wa.me/15558476687?text=Hello%20I%20would%20like%20to%20know%20more%20about%20Fielmente%20Hospitality%20Marketing%20Agency",
   whatsAppCtaOutsideIndia:
-    "https://wa.me/+447438375533?text=Hello%20I%20would%20like%20to%20know%20more%20about%20Fielmente%20Hospitality%20Marketing%20Agency",
+    "https://wa.me/15558476687?text=Hello%20I%20would%20like%20to%20know%20more%20about%20Fielmente%20Hospitality%20Marketing%20Agency",
 
   addressesInIndia: [
     {
