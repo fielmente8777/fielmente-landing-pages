@@ -15,18 +15,31 @@ Every ad and sitelink lands on a page of this repo (lp.fielmente.com).
 Each ad group then runs up to 3 RSAs, the Google maximum for enabled RSAs in one ad group.
 Existing ads are left running so Google can compare them with the new ones.
 
-Campaign-level assets (these replace the generic account-level sitelinks and callouts for this campaign only):
+Campaign-level assets:
 
-- 12 sitelinks, one per landing page
-- 12 callouts
-- 2 structured snippets: Service catalog, Types
+- 2 structured snippets: Service catalog, Types (applied)
+- 12 sitelinks and 12 callouts are written and checked but **not applied**. Campaign-level sitelinks
+  and callouts would replace the account-level ones in this campaign, and those were bringing leads,
+  so they were held back on 7 Dec 2026. `assets_upload.csv` is ready if the team decides to use them
+  (the sitelink rows need the `Asset action` column, already included).
+
+## What was applied
+
+| Date | Upload | Result |
+|---|---|---|
+| 6 Dec 2026 | `rsa_upload.csv` | 12 new RSAs, all approved (Eligible) |
+| 7 Dec 2026 | `snippets_upload.csv` | 2 structured snippets |
+
+Uploads were done with Tools > Bulk actions > Uploads, source **HTTPS**, pointing at the raw GitHub URL
+of the CSV at a fixed commit.
 
 ## Files
 
 - `build.py`: all copy lives here. It checks every character limit (30 per headline, 90 per description,
   15 per path, 25 per sitelink text and callout, 35 per sitelink description) and writes the CSVs.
 - `rsa_upload.csv`: bulk upload for the new responsive search ads.
-- `assets_upload.csv`: bulk upload for sitelinks, callouts and structured snippets.
+- `assets_upload.csv`: sitelinks, callouts and snippets (not applied, see above).
+- `snippets_upload.csv`: the 2 structured snippets that were applied.
 
 To change copy: edit `build.py`, run `python3 build.py`, upload the CSV in Google Ads under
 Tools > Bulk actions > Uploads, click **Preview**, check the changes, then **Apply**.
