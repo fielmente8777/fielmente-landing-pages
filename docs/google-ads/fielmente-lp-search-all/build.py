@@ -279,10 +279,23 @@ def write_assets_csv(path):
                         "Structured snippet values": ";".join(values)})
 
 
+def write_snippets_csv(path):
+    """Snippets only: this is what was applied on 7 Dec 2026 (sitelinks/callouts held back, see README)."""
+    cols = ["Action", "Campaign", "Level", "Asset type", "Structured snippet header", "Structured snippet values"]
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        for header, values in SNIPPETS:
+            w.writerow({"Action": "Add", "Campaign": CAMPAIGN, "Level": "Campaign",
+                        "Asset type": "Structured snippet", "Structured snippet header": header,
+                        "Structured snippet values": ";".join(values)})
+
+
 if __name__ == "__main__":
     problems = check()
     if problems:
         raise SystemExit("\n".join(problems))
     write_rsa_csv(HERE / "rsa_upload.csv")
     write_assets_csv(HERE / "assets_upload.csv")
+    write_snippets_csv(HERE / "snippets_upload.csv")
     print(f"OK: {len(ADS)} ads, {len(SITELINKS)} sitelinks, {len(CALLOUTS)} callouts, {len(SNIPPETS)} snippets")
