@@ -262,7 +262,7 @@ def write_rsa_csv(path):
 
 
 def write_assets_csv(path):
-    cols = ["Action", "Campaign", "Level", "Asset type", "Sitelink text", "Description line 1",
+    cols = ["Action", "Asset action", "Campaign", "Level", "Asset type", "Sitelink text", "Description line 1",
             "Description line 2", "Final URL", "Callout text", "Structured snippet header",
             "Structured snippet values"]
     with open(path, "w", newline="", encoding="utf-8") as f:
@@ -270,7 +270,7 @@ def write_assets_csv(path):
         w.writeheader()
         base = {"Action": "Add", "Campaign": CAMPAIGN, "Level": "Campaign"}
         for text, url, d1, d2 in SITELINKS:
-            w.writerow({**base, "Asset type": "Sitelink", "Sitelink text": text,
+            w.writerow({**base, "Asset action": "Create new", "Asset type": "Sitelink", "Sitelink text": text,
                         "Description line 1": d1, "Description line 2": d2, "Final URL": SITE + url})
         for c in CALLOUTS:
             w.writerow({**base, "Asset type": "Callout", "Callout text": c})
