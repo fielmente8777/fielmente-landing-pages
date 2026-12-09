@@ -1,4 +1,46 @@
 import { COUNTRY_CODES, EMAIL_PATTERN, normalisePhone } from "@/lib/lead";
+import { looksRandomMessage, MIN_FILL_MS, nameError, phoneError } from "@/lib/leadGuard";
+
+// Bot filters (same rules as fielmente.com /api/lead):
+//   honeypot filled, form sent in under 3 s, random-letter message -> dropped with a fake "ok"
+//   random-letter name, impossible +91 number                      -> refused
+//   same phone within 10 min, more than 5 leads per IP in 10 min   -> dropped (kept in memory, capped)
+//   Cloudflare Turnstile, when NEXT_PUBLIC_TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY are both set
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_IP = 5;
+const MAX_TRACKED = 5000;
+const recentPhones = new Map<string, number>();
+const recentByIp = new Map<string, number[]>();
+
+function prune(now: number) {
+  recentPhones.forEach((t, k) => {
+    if (now - t > WINDOW_MS) recentPhones.delete(k);
+  });
+  recentByIp.forEach((ts, k) => {
+    const keep = ts.filter((t) => now - t <= WINDOW_MS);
+    if (keep.length) recentByIp.set(k, keep);
+    else recentByIp.delete(k);
+  });
+  while (recentPhones.size > MAX_TRACKED) recentPhones.delete(recentPhones.keys().next().value as string);
+  while (recentByIp.size > MAX_TRACKED) recentByIp.delete(recentByIp.keys().next().value as string);
+}
+
+async function turnstilePasses(token: string, ip: string): Promise<boolean> {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret || !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) return true;
+  if (!token) return false;
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body: new URLSearchParams({ secret, response: token, remoteip: ip }),
+      signal: AbortSignal.timeout(5000),
+    });
+    return Boolean(((await res.json()) as { success?: boolean }).success);
+  } catch (e) {
+    console.error("turnstile check failed", e);
+    return true; // Cloudflare unreachable: keep the lead.
+  }
+}
 
 // Same Eazotel CRM endpoint and domain the fielmente.com forms post to.
 const CRM_URL = process.env.CRM_ENDPOINT ?? "https://nexon.eazotel.com/eazotel/addcontacts";
@@ -27,6 +69,9 @@ export async function POST(request: Request) {
 
   // Honeypot field is invisible to people; pretend success so bots move on.
   if (text(body.company, 200)) return reply(true);
+  // Forms sent within 3 seconds of appearing (or with no timing at all) are bots.
+  if (typeof body.elapsedMs !== "number" || body.elapsedMs < MIN_FILL_MS) return reply(true);
+  if (looksRandomMessage(text(body.description, 1500))) return reply(true);
 
   const name = text(body.name, 100);
   const email = text(body.email, 200);
@@ -35,6 +80,19 @@ export async function POST(request: Request) {
     ? normalisePhone(countryCode, text(body.phone, 40))
     : null;
   if (!name || (!(body.formPurpose === "audit" && !email) && !EMAIL_PATTERN.test(email)) || !phone) return reply(false, 400);
+
+  if (nameError(name) || (countryCode === "+91" && phoneError(countryCode, phone))) return reply(false, 400);
+
+  const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
+  const now = Date.now();
+  prune(now);
+  const fullPhone = countryCode + phone;
+  if (recentPhones.has(fullPhone)) return reply(true);
+  const ipTimes = recentByIp.get(ip) ?? [];
+  if (ipTimes.length >= MAX_PER_IP) return reply(true);
+  if (!(await turnstilePasses(text(body.turnstileToken, 4000), ip))) return reply(false, 400);
+  recentPhones.set(fullPhone, now);
+  recentByIp.set(ip, [...ipTimes, now]);
 
   const pageName = text(body.pageName, 150);
   const pagePath = text(body.pagePath, 100);
@@ -57,8 +115,10 @@ export async function POST(request: Request) {
     const data = (await res.json().catch(() => null)) as { Status?: unknown; message?: unknown } | null;
     if (res.ok && data?.Status) return reply(true);
     console.error("CRM did not save lead", res.status, data?.message);
+    recentPhones.delete(fullPhone);
   } catch (error) {
     console.error("CRM request failed", error);
+    recentPhones.delete(fullPhone);
   }
   return reply(false, 502);
 }

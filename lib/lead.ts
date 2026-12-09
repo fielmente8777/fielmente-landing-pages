@@ -31,4 +31,8 @@ export type LeadRequest = {
   sourceUrl: string;
   /** Honeypot: hidden from people, so anything here means a bot. */
   company?: string;
+  /** Milliseconds between the form appearing and being sent (-1 when unknown). */
+  elapsedMs?: number;
+  /** Cloudflare Turnstile token, when the widget is on. */
+  turnstileToken?: string;
 };
