@@ -5,6 +5,8 @@ import { markLeadSubmitted } from "@/lib/leadPrompt";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { pushEvent } from "@/lib/analytics";
 import { COUNTRY_CODES, normalisePhone, type LeadRequest } from "@/lib/lead";
+import FormShield from "@/components/FormShield";
+import { HONEYPOT_FIELD, STARTED_FIELD } from "@/lib/leadGuard";
 import { whatsappFollowUpUrl, whatsappUrl } from "@/content/site";
 
 const field = "flex flex-col gap-1.5 text-[14px] font-bold";
@@ -67,7 +69,9 @@ export function LeadForm({
       pageName,
       pagePath: window.location.pathname,
       sourceUrl: window.location.href,
-      company: get("company"),
+      company: get("company") || get(HONEYPOT_FIELD),
+      elapsedMs: Number(get(STARTED_FIELD)) ? Date.now() - Number(get(STARTED_FIELD)) : -1,
+      turnstileToken: get("cf-turnstile-response") || undefined,
     };
 
     setStatus("sending");
@@ -217,6 +221,7 @@ export function LeadForm({
             />
           </label>
           {/* Honeypot: off-screen and skipped by keyboard and screen readers. */}
+          <FormShield />
           <div
             aria-hidden="true"
             className="absolute left-[-9999px] h-px w-px overflow-hidden"
