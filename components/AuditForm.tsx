@@ -44,7 +44,7 @@ export default function AuditForm({ offer, initialCode = "+91", country = "", on
     {status === "success" ? <div role="status">
       <h2>Your audit request is received</h2><p>Our team will contact you about your {offer.topic.toLowerCase()} audit.</p>
       <button type="button" className="fielmente-audit-action" onClick={onDone}>Continue browsing</button>
-    </div> : <form aria-label="Free marketing audit" onSubmit={send}>
+    </div> : <form aria-label="Marketing audit" onSubmit={send}>
       <h2>{offer.title}</h2><p>Share your details and our team will contact you about opportunities for your business.</p>
       <AuditShield />
       <label>Your name<input name="name" autoComplete="name" placeholder="Full name" minLength={2} maxLength={80} required /></label>
@@ -61,7 +61,7 @@ export default function AuditForm({ offer, initialCode = "+91", country = "", on
         <label>Message<textarea name="message" placeholder="What would you like help with? (optional)" rows={2} maxLength={1500} /></label>
       </details>
       {error && <p role="alert" style={{ color: "#b42318" }}>{error}</p>}
-      <button type="submit" disabled={status === "sending"} className="fielmente-audit-action">{status === "sending" ? "Sending…" : "Get my free audit"}</button>
+      <button type="submit" disabled={status === "sending"} className="fielmente-audit-action">{status === "sending" ? "Sending…" : "Get my audit"}</button>
       <p className="audit-privacy">We use your details to respond to this request. <a href="https://fielmente.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy policy</a></p>
     </form>}
   </div>;

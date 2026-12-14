@@ -125,7 +125,7 @@ export function LeadForm({
   return (
     <form
       id={formId}
-      aria-label="Free consultation"
+      aria-label="Consultation"
       onSubmit={submit}
       className={`flex min-w-0 ${insidePopup ? "" : "animate-[rise_.9s_var(--ease-soft)_.3s_both]"} scroll-mt-[calc(var(--hh)+16px)] flex-col gap-3.5 rounded-[22px] bg-white px-5 py-6 text-ink shadow-[0_30px_70px_rgba(0,0,0,.35)] hx:p-[30px] [&.hl]:animate-highlight`}
     >
@@ -169,7 +169,7 @@ export function LeadForm({
         <>
           <h2 className="text-[22px]">{title}</h2>
           <p className="-mt-2 text-[14px] text-muted">
-            Free 15-minute call. No sales pitch.
+            15-minute call. No sales pitch.
           </p>
           <label className={field}>
             Your name

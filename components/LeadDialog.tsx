@@ -33,7 +33,7 @@ export default function LeadDialog({ open, onClose, children, maxWidth = 768, cl
       <dialog
         ref={dialogRef}
         data-fielmente-lead-popup="v1"
-        aria-label="Free consultation"
+        aria-label="Consultation"
         onCancel={onClose}
         onClose={onClose}
         onClick={(event) => {

@@ -173,7 +173,7 @@ export function logosFor(set: LogoSet, count = 16) {
 // REVIEW: confirm these match how you sell.
 export const ENGAGEMENTS = [
   {
-    title: "Free growth plan",
+    title: "Growth plan",
     body: "We review your website, Google presence, ads, OTA listings and reviews, and send a written plan with priorities and a realistic target.",
   },
   {

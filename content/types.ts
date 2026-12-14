@@ -50,7 +50,7 @@ export type ServicesSection = {
 
 export type StepsSection = {
   type: "steps";
-  /** Primary button label; defaults to "Start with a free audit". */
+  /** Primary button label; defaults to "Start with an audit". */
   cta?: string;
 };
 

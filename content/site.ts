@@ -31,6 +31,6 @@ export function whatsappUrl(topic: string) {
 /** WhatsApp hand-off shown after a lead is saved. */
 export function whatsappFollowUpUrl(pageName: string, name: string, phone: string, email: string) {
   return `https://wa.me/${WHATSAPP}?text=${encode(
-    `Hi Fielmente, I just requested a free consultation on ${pageName}.\nName: ${name}\nPhone: ${phone}\nEmail: ${email}`,
+    `Hi Fielmente, I just requested a consultation on ${pageName}.\nName: ${name}\nPhone: ${phone}\nEmail: ${email}`,
   )}`;
 }

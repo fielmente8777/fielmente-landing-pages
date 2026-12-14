@@ -53,12 +53,12 @@ export default function AuditCapture({ externalOpen = false, onExternalClose, au
     <LeadDialog open={visible} onClose={close} maxWidth={520} closeOnSubmit={false}>
       <AuditForm offer={offer} initialCode={selected.dialCode} country={selected.country} onDone={close} />
     </LeadDialog>
-    {banner && !excluded && createPortal(<aside data-audit-mobile-prompt="v2" aria-label="Free audit offer"
+    {banner && !excluded && createPortal(<aside data-audit-mobile-prompt="v2" aria-label="Audit offer"
       style={{ position: "fixed", left: 80, right: 80, bottom: "max(1rem, env(safe-area-inset-bottom))", maxWidth: 340, marginInline: "auto", padding: "12px 10px 10px", border: "1px solid #e4e1eb", borderRadius: 14, background: "#fff", color: "#110d3c", boxShadow: "0 5px 30px #110d3c30", zIndex: 100 }}>
       <style>{`.fielmente-audit-banner-open [data-mobile-bar]{visibility:hidden!important;pointer-events:none!important}`}</style>
       <button type="button" aria-label="Dismiss audit offer" onClick={() => { setBanner(false); auditEvent("audit_offer_dismiss", offer.topic); }} style={{ position: "absolute", top: -18, right: -12, width: 40, height: 40, border: "1px solid #e4e1eb", borderRadius: "50%", background: "#fff", color: "#110d3c", fontSize: 24, cursor: "pointer" }}>×</button>
       <p style={{ margin: "0 0 8px", paddingRight: 8, fontSize: 13, lineHeight: 1.3, fontWeight: 700 }}>{offer.shortTitle}</p>
-      <button type="button" onClick={open} style={{ width: "100%", minHeight: 40, border: 0, borderRadius: 8, background: "#f26633", color: "white", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Get free audit</button>
+      <button type="button" onClick={open} style={{ width: "100%", minHeight: 40, border: 0, borderRadius: 8, background: "#f26633", color: "white", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Get an audit</button>
     </aside>, document.body)}
   </>;
 }

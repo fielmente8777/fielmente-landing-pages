@@ -38,7 +38,7 @@ npm run build && npm start
 ## Edit content
 
 All copy lives in `content/pages.ts`, one entry per page. A page is a hero (with the lead form) followed by a list of sections:
-`partners`, `gallery`, `services`, `steps`, `stats`, `split`, `map`, `clients`. The final "Free 15-minute strategy call" block and the footer are added automatically.
+`partners`, `gallery`, `services`, `steps`, `stats`, `split`, `map`, `clients`. The final "15-minute strategy call" block and the footer are added automatically.
 
 - **New page:** add an entry to `pages` and it is built at `/<slug>`. Add it to `content/index-links.ts` to list it on `/`, and to `FOOTER_LINKS` in `content/site.ts` if it should appear in the footer.
 - **New image:** put it in `public/images/...` and add its pixel size to `content/images.ts`.

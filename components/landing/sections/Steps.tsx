@@ -5,7 +5,7 @@ import { whatsappUrl } from "@/content/site";
 import { Ctas, WRAP, sectionClass, staggerIndex } from "../shared";
 
 const STEPS = [
-  { title: "Free 15-min audit", text: "We review your website, ads and listings." },
+  { title: "15-min audit", text: "We review your website, ads and listings." },
   { title: "Your growth plan", text: "Clear actions, budget and targets." },
   { title: "Launch & report", text: "We execute and share regular reports." },
 ];
@@ -32,7 +32,7 @@ export function Steps({ section, waTopic }: { section: StepsSection; waTopic: st
         </div>
         <Ctas>
           <ButtonLink href="#form" iconAfter="ar">
-            {section.cta ?? "Start with a free audit"}
+            {section.cta ?? "Start with an audit"}
           </ButtonLink>
           <ButtonLink variant="whatsapp" icon="wa" href={whatsappUrl(waTopic)}>
             WhatsApp us

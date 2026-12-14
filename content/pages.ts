@@ -24,10 +24,10 @@ export const pages: LandingPage[] = [
   {
     slug: "resort",
     title: "Resort Marketing Agency — Ads, SEO, OTA & Revenue | Fielmente",
-    description: "Resort marketing agency for direct bookings: Google & Meta Ads, SEO, websites, OTA and revenue management. Free resort audit.",
+    description: "Resort marketing agency for direct bookings: Google & Meta Ads, SEO, websites, OTA and revenue management.",
     waTopic: "Resort Marketing",
-    headerCta: "Free audit",
-    mobileCta: "Get free audit",
+    headerCta: "Get an audit",
+    mobileCta: "Get an audit",
     hero: {
       image: "/images/photos/im7.webp",
       tag: "Resort Marketing Agency",
@@ -35,7 +35,7 @@ export const pages: LandingPage[] = [
       titleAccent: "direct bookings.",
       subtitle: "Resort digital marketing, SEO, OTAs and revenue management.",
       chips: ["+30–50% bookings", "2.4× avg. ROAS", "120+ hotels & resorts"],
-      form: { title: "Get a free resort audit", button: "Get my free audit" },
+      form: { title: "Get a resort audit", button: "Get my audit" },
     },
     sections: [
       BUSINESS_PARTNERS,
@@ -50,14 +50,14 @@ export const pages: LandingPage[] = [
           { src: "/images/photos/im4.webp", alt: "Villas", caption: "Villas" },
           { src: "/images/photos/im6.webp", alt: "Homestays", caption: "Homestays" },
         ],
-        cta: "Get my free resort audit",
+        cta: "Get my resort audit",
       },
       {
         type: "services",
         tone: "alt",
         eyebrow: "What we do",
         title: "Everything you need to book direct",
-        text: "Tap any service to get a free audit.",
+        text: "Tap any service to get an audit.",
         items: [
           {
             image: "/images/services/hotel-website-development.png",
@@ -147,8 +147,8 @@ export const pages: LandingPage[] = [
     title: "Hotel Marketing Company — Grow Bookings 30–50% | Fielmente",
     description: "Hotel marketing company: Google & Meta Ads, SEO, OTA and revenue management, WhatsApp marketing and branding. Grow bookings 30–50%.",
     waTopic: "Hotel Marketing",
-    headerCta: "Free consultation",
-    mobileCta: "Free consultation",
+    headerCta: "Book a consultation",
+    mobileCta: "Book a consultation",
     hero: {
       image: "/images/photos/hotel-1.webp",
       tag: "Hotel Marketing Company",
@@ -156,7 +156,7 @@ export const pages: LandingPage[] = [
       titleAccent: "30–50%.",
       subtitle: "Ads, SEO, OTAs, revenue management and WhatsApp marketing.",
       chips: ["+38% direct revenue", "95% retention", "India · UAE · UK"],
-      form: { title: "Get a FREE consultation", button: "Get my free consultation" },
+      form: { title: "Get a consultation", button: "Get my consultation" },
     },
     sections: [
       BUSINESS_PARTNERS,
@@ -171,14 +171,14 @@ export const pages: LandingPage[] = [
           { src: "/images/photos/hotel-4.webp", alt: "Guests", caption: "Guests" },
           { src: "/images/photos/hotel-2.webp", alt: "Direct bookings", caption: "Direct bookings" },
         ],
-        cta: "Get my free consultation",
+        cta: "Get my consultation",
       },
       {
         type: "services",
         tone: "alt",
         eyebrow: "What we do",
         title: "Everything you need to book direct",
-        text: "Tap any service to get a free audit.",
+        text: "Tap any service to get an audit.",
         items: [
           {
             image: "/images/services/hotel-website-development.png",
@@ -274,8 +274,8 @@ export const pages: LandingPage[] = [
     title: "Hospitality Marketing Agency in India | Fielmente",
     description: "Marketing for hotels, resorts, homestays, villas, glamping, cafés and restaurants. 500+ brands since 2020.",
     waTopic: "Hospitality Marketing",
-    headerCta: "Free consultation",
-    mobileCta: "Free consultation",
+    headerCta: "Book a consultation",
+    mobileCta: "Book a consultation",
     hero: {
       image: "/images/photos/im8.webp",
       tag: "Hospitality Marketing Agency",
@@ -283,7 +283,7 @@ export const pages: LandingPage[] = [
       titleAccent: "every hospitality business.",
       subtitle: "Hotels · Resorts · Homestays · Villas · Glamping · Cafés · Restaurants",
       chips: ["500+ brands since 2020", "1,000+ campaigns", "Sales & marketing automation"],
-      form: { title: "Get a FREE consultation", button: "Get my free consultation" },
+      form: { title: "Get a consultation", button: "Get my consultation" },
     },
     sections: [
       BUSINESS_PARTNERS,
@@ -302,14 +302,14 @@ export const pages: LandingPage[] = [
           { src: "/images/photos/im2.webp", alt: "Cafés", caption: "Cafés" },
           { src: "/images/photos/im1.webp", alt: "Restaurants", caption: "Restaurants" },
         ],
-        cta: "Get my free consultation",
+        cta: "Get my consultation",
       },
       {
         type: "services",
         tone: "alt",
         eyebrow: "What we do",
         title: "Everything you need to book direct",
-        text: "Tap any service to get a free audit.",
+        text: "Tap any service to get an audit.",
         items: [
           {
             image: "/images/services/hotel-website-development.png",
@@ -405,8 +405,8 @@ export const pages: LandingPage[] = [
     title: "Google & Meta Ads for Hotels & Resorts | Fielmente",
     description: "Hotel and resort ads that fill rooms. Avg. 2.4× ROAS. Google Partner and Meta Business Partner.",
     waTopic: "Google & Meta Ads",
-    headerCta: "Free audit",
-    mobileCta: "Get free audit",
+    headerCta: "Get an audit",
+    mobileCta: "Get an audit",
     hero: {
       image: "/images/services/performance-marketing.png",
       tag: "Google & Meta Ads",
@@ -418,7 +418,7 @@ export const pages: LandingPage[] = [
         { src: "/images/partners/google-partner.png", alt: "Google Partner" },
         { src: "/images/partners/meta-business-partner.png", alt: "Meta Business Partner" },
       ],
-      form: { title: "Get a free ads audit", button: "Get my free audit" },
+      form: { title: "Get an ads audit", button: "Get my audit" },
     },
     sections: [
       BUSINESS_PARTNERS,
@@ -434,7 +434,7 @@ export const pages: LandingPage[] = [
           { title: "Retargeting", text: "Win back lost visitors." },
           { title: "Booking tracking", text: "Spend tied to revenue." },
         ],
-        cta: "Get my free ads audit",
+        cta: "Get my ads audit",
       },
       { type: "steps" },
       {
@@ -477,10 +477,10 @@ export const pages: LandingPage[] = [
   {
     slug: "seo",
     title: "Hotel SEO & Local SEO Agency | Fielmente",
-    description: "Rank on Google and Google Maps. Top 3 in 90 days on average. Free SEO audit.",
+    description: "Rank on Google and Google Maps. Top 3 in 90 days on average.",
     waTopic: "Hotel SEO",
-    headerCta: "Free audit",
-    mobileCta: "Get free audit",
+    headerCta: "Get an audit",
+    mobileCta: "Get an audit",
     hero: {
       image: "/images/photos/im8.webp",
       tag: "SEO & Local SEO",
@@ -488,7 +488,7 @@ export const pages: LandingPage[] = [
       titleAccent: "Get booked direct.",
       subtitle: "Be found on Search and Google Maps.",
       chips: ["Top 3 in 90 days (avg.)", "2× more calls from Maps"],
-      form: { title: "Get a free SEO audit", button: "Get my free audit" },
+      form: { title: "Get an SEO audit", button: "Get my audit" },
     },
     sections: [
       BUSINESS_PARTNERS,
@@ -513,7 +513,7 @@ export const pages: LandingPage[] = [
           { title: "Google Business Profile", text: "Win “near me”." },
           { title: "Content & blogs", text: "Pages that rank." },
         ],
-        cta: "Get my free SEO audit",
+        cta: "Get my SEO audit",
       },
       { type: "steps" },
       {
@@ -558,8 +558,8 @@ export const pages: LandingPage[] = [
     title: "Social Media Management for Hotels & Resorts | Fielmente",
     description: "Instagram and Facebook content, reels and shoots for hospitality brands.",
     waTopic: "Social Media Management",
-    headerCta: "Free review",
-    mobileCta: "Get free review",
+    headerCta: "Get a review",
+    mobileCta: "Get a review",
     hero: {
       image: "/images/photos/high-angle.jpg",
       tag: "Social Media Management",
@@ -570,7 +570,7 @@ export const pages: LandingPage[] = [
       badges: [
         { src: "/images/partners/meta-business-partner.png", alt: "Meta Business Partner" },
       ],
-      form: { title: "Get a free profile review", button: "Review my profile" },
+      form: { title: "Get a profile review", button: "Review my profile" },
     },
     sections: [
       BUSINESS_PARTNERS,
@@ -594,7 +594,7 @@ export const pages: LandingPage[] = [
         ],
         cta: "Review my profile",
       },
-      { type: "steps", cta: "Start with a free review" },
+      { type: "steps", cta: "Start with a review" },
       {
         type: "stats",
         stats: [
@@ -637,8 +637,8 @@ export const pages: LandingPage[] = [
     title: "Hotel Website Design & Development | Fielmente",
     description: "Hotel websites built to book direct, with the Eazotel booking engine. +30% direct reservations in 60 days.",
     waTopic: "Hotel Website Development",
-    headerCta: "Free review",
-    mobileCta: "Get free review",
+    headerCta: "Get a review",
+    mobileCta: "Get a review",
     hero: {
       image: "/images/services/hotel-website-development.png",
       tag: "Website Design & Development",
@@ -646,7 +646,7 @@ export const pages: LandingPage[] = [
       titleAccent: "book direct.",
       subtitle: "Fast, beautiful, with the Eazotel booking engine built in.",
       chips: ["+30% direct reservations in 60 days", "Booking engine built in"],
-      form: { title: "Get a free website review", button: "Review my website" },
+      form: { title: "Get a website review", button: "Review my website" },
     },
     sections: [
       BUSINESS_PARTNERS,
@@ -678,13 +678,13 @@ export const pages: LandingPage[] = [
         ],
         features: [
           { title: "Image-led design", text: "Sells the stay at a glance." },
-          { title: "Booking & payments", text: "Commission-free, built in." },
+          { title: "Booking & payments", text: "Zero-commission, built in." },
           { title: "Fast & SEO-ready", text: "Built to rank." },
           { title: "Easy CMS", text: "Update offers yourself." },
         ],
         cta: "Review my website",
       },
-      { type: "steps", cta: "Start with a free review" },
+      { type: "steps", cta: "Start with a review" },
       {
         type: "stats",
         stats: [
@@ -727,8 +727,8 @@ export const pages: LandingPage[] = [
     title: "OTA Listing & Revenue Management for Hotels | Fielmente",
     description: "OTA listing, ranking and revenue management for hotels on Booking.com, Agoda, MakeMyTrip, Goibibo, Airbnb and Cleartrip.",
     waTopic: "OTA & Revenue Management",
-    headerCta: "Free audit",
-    mobileCta: "Get free audit",
+    headerCta: "Get an audit",
+    mobileCta: "Get an audit",
     hero: {
       image: "/images/services/ota-management.png",
       tag: "OTA & Revenue Management",
@@ -736,7 +736,7 @@ export const pages: LandingPage[] = [
       titleAccent: "Earn more per room.",
       subtitle: "Listings, ranking, rate parity and revenue management, done for you.",
       chips: ["+30–50% bookings", "Listings · Ranking · Revenue"],
-      form: { title: "Get a free OTA audit", button: "Audit my listings" },
+      form: { title: "Get an OTA audit", button: "Audit my listings" },
     },
     sections: [
       {
@@ -806,10 +806,10 @@ export const pages: LandingPage[] = [
   {
     slug: "restaurant",
     title: "Restaurant Marketing & Advertising Agency | Fielmente",
-    description: "Restaurant and café marketing: Google & Meta Ads, Instagram, Google Maps, branding and online ordering. Free restaurant audit.",
+    description: "Restaurant and café marketing: Google & Meta Ads, Instagram, Google Maps, branding and online ordering.",
     waTopic: "Restaurant Marketing",
-    headerCta: "Free audit",
-    mobileCta: "Get free audit",
+    headerCta: "Get an audit",
+    mobileCta: "Get an audit",
     hero: {
       image: "/images/photos/people-taking-photos-food-1536x1024.webp",
       tag: "Restaurant Marketing Agency",
@@ -821,7 +821,7 @@ export const pages: LandingPage[] = [
         { src: "/images/partners/google-partner.png", alt: "Google Partner" },
         { src: "/images/partners/meta-business-partner.png", alt: "Meta Business Partner" },
       ],
-      form: { title: "Get a free restaurant audit", button: "Get my free audit" },
+      form: { title: "Get a restaurant audit", button: "Get my audit" },
     },
     sections: [
       BUSINESS_PARTNERS,
@@ -840,14 +840,14 @@ export const pages: LandingPage[] = [
           },
           { src: "/images/photos/pizza-party.webp", alt: "Casual dining", caption: "Casual dining" },
         ],
-        cta: "Get my free restaurant audit",
+        cta: "Get my restaurant audit",
       },
       {
         type: "services",
         tone: "alt",
         eyebrow: "What we do",
         title: "Everything you need to fill tables",
-        text: "Tap any service to get a free audit.",
+        text: "Tap any service to get an audit.",
         items: [
           {
             image: "/images/services/performance-marketing.png",
@@ -950,8 +950,8 @@ export const pages: LandingPage[] = [
     title: "Wellness & Ayurveda Resort Marketing Agency | Fielmente",
     description: "Marketing for wellness, Ayurveda, yoga and detox retreats: Google Ads, SEO, websites and OTAs that bring direct bookings.",
     waTopic: "Wellness Resort Marketing",
-    headerCta: "Free audit",
-    mobileCta: "Get free audit",
+    headerCta: "Get an audit",
+    mobileCta: "Get an audit",
     hero: {
       image: "/images/photos/im6.webp",
       tag: "Wellness & Ayurveda Marketing",
@@ -959,7 +959,7 @@ export const pages: LandingPage[] = [
       titleAccent: "wellness & Ayurveda retreats.",
       subtitle: "Reach guests searching for Ayurveda, yoga, detox and spa stays.",
       chips: ["Ayurveda · Yoga · Detox · Spa", "Direct bookings"],
-      form: { title: "Get a free wellness audit", button: "Get my free audit" },
+      form: { title: "Get a wellness audit", button: "Get my audit" },
     },
     sections: [
       BUSINESS_PARTNERS,
@@ -995,14 +995,14 @@ export const pages: LandingPage[] = [
           { title: "Retreat packages", text: "Pages that sell multi-night stays." },
           { title: "Instagram", text: "Calm, aspirational content." },
         ],
-        cta: "Get my free wellness audit",
+        cta: "Get my wellness audit",
       },
       {
         type: "services",
         tone: "alt",
         eyebrow: "What we do",
         title: "Everything you need to book direct",
-        text: "Tap any service to get a free audit.",
+        text: "Tap any service to get an audit.",
         items: [
           {
             image: "/images/services/hotel-website-development.png",
@@ -1076,8 +1076,8 @@ export const pages: LandingPage[] = [
     title: "Hotel & Restaurant Branding Agency in India | Fielmente",
     description: "Hotel, resort and restaurant branding: strategy, logo and identity, websites and launch. Brands guests remember and book.",
     waTopic: "Hotel & Restaurant Branding",
-    headerCta: "Free review",
-    mobileCta: "Get free review",
+    headerCta: "Get a review",
+    mobileCta: "Get a review",
     hero: {
       image: "/images/services/about2.jpg",
       tag: "Hotel & Restaurant Branding",
@@ -1085,7 +1085,7 @@ export const pages: LandingPage[] = [
       titleAccent: "remember and book.",
       subtitle: "Strategy, logo, identity, website and launch for hotels, resorts and restaurants.",
       chips: ["From logo to launch", "Hotels · Resorts · F&B"],
-      form: { title: "Get a free brand review", button: "Review my brand" },
+      form: { title: "Get a brand review", button: "Review my brand" },
     },
     sections: [
       BUSINESS_PARTNERS,
@@ -1118,7 +1118,7 @@ export const pages: LandingPage[] = [
         ],
         cta: "Review my brand",
       },
-      { type: "steps", cta: "Start with a free review" },
+      { type: "steps", cta: "Start with a review" },
       {
         type: "stats",
         stats: [
@@ -1159,8 +1159,8 @@ export const pages: LandingPage[] = [
     title: "Hotel Revenue Management Company in India | Fielmente",
     description: "Hotel revenue management: pricing, channel mix, OTA rates and rate parity, with weekly reports. Grow revenue per room.",
     waTopic: "Hotel Revenue Management",
-    headerCta: "Free audit",
-    mobileCta: "Get free audit",
+    headerCta: "Get an audit",
+    mobileCta: "Get an audit",
     hero: {
       image: "/images/photos/planning-hotel-stay-on-laptop.webp",
       tag: "Hotel Revenue Management",
@@ -1168,7 +1168,7 @@ export const pages: LandingPage[] = [
       titleAccent: "the right rate.",
       subtitle: "Pricing, channel mix and OTA rates, managed every week.",
       chips: ["+30–50% bookings", "OTA & direct"],
-      form: { title: "Get a free revenue audit", button: "Get my free audit" },
+      form: { title: "Get a revenue audit", button: "Get my audit" },
     },
     sections: [
       {
@@ -1195,14 +1195,14 @@ export const pages: LandingPage[] = [
           { title: "Rate parity", text: "Protect direct sales." },
           { title: "Weekly reports", text: "Occupancy, ADR and RevPAR." },
         ],
-        cta: "Get my free revenue audit",
+        cta: "Get my revenue audit",
       },
       {
         type: "services",
         tone: "alt",
         eyebrow: "What we do",
         title: "Revenue plus the demand to fill it",
-        text: "Tap any service to get a free audit.",
+        text: "Tap any service to get an audit.",
         items: [
           {
             image: "/images/services/ota-management.png",
@@ -1274,8 +1274,8 @@ export const pages: LandingPage[] = [
     title: "Hotel CRM & WhatsApp AI Sales Agent | Eazotel by Fielmente",
     description: "Capture Google, Meta and WhatsApp leads in one hotel CRM. An AI agent answers enquiries 24/7 and turns them into direct bookings.",
     waTopic: "Hotel CRM & WhatsApp AI",
-    headerCta: "Free demo",
-    mobileCta: "Book free demo",
+    headerCta: "Book a demo",
+    mobileCta: "Book a demo",
     hero: {
       image: "/images/photos/portrait-happy-smiling-bellboy.jpg",
       tag: "Hotel CRM & WhatsApp AI",
@@ -1283,7 +1283,7 @@ export const pages: LandingPage[] = [
       titleAccent: "enquiry again.",
       subtitle: "Google, Meta and WhatsApp leads in one CRM, with an AI agent that replies 24/7.",
       chips: ["Powered by Eazotel", "WhatsApp AI agent"],
-      form: { title: "Book a free demo", button: "Book my free demo" },
+      form: { title: "Book a demo", button: "Book my demo" },
     },
     sections: [
       BUSINESS_PARTNERS,
@@ -1299,7 +1299,7 @@ export const pages: LandingPage[] = [
           { title: "Auto follow-ups", text: "No enquiry goes cold." },
           { title: "Booking & payments", text: "Turn chats into direct bookings." },
         ],
-        cta: "Book my free demo",
+        cta: "Book my demo",
       },
       {
         type: "gallery",
@@ -1318,7 +1318,7 @@ export const pages: LandingPage[] = [
         ],
         cta: "See it in a demo",
       },
-      { type: "steps", cta: "Start with a free demo" },
+      { type: "steps", cta: "Start with a demo" },
       {
         type: "clients",
         eyebrow: "Our clients",
@@ -1341,7 +1341,7 @@ export const pages: LandingPage[] = [
             { src: "/images/clients/colonels-resort.png", alt: "Colonel's Resort" },
           ],
         ],
-        cta: "Book my free demo",
+        cta: "Book my demo",
       },
     ],
     finalImage: "/images/photos/hotel-4.webp",

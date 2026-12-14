@@ -10,7 +10,7 @@ export function auditOffer(path: string, fallback = "Hospitality Marketing", top
   const match = choices.find(([pattern]) => pattern.test(route));
   const topic = match?.[1] || topics[slug] || fallback;
   const short = match?.[2] || (/restaurant/i.test(topic) ? "restaurant" : /hotel/i.test(topic) ? "hotel" : "marketing");
-  return { topic, title: `Get a free ${topic} audit`, shortTitle: `Free ${short} audit` };
+  return { topic, title: `Get ${/^(SEO|[AEIOU])/i.test(topic) ? "an" : "a"} ${topic} audit`, shortTitle: `${short.charAt(0).toUpperCase()}${short.slice(1)} audit` };
 }
 
 export const AUDIT_CODES = ["+91", "+971", "+1", "+44", "+34", "+49", "+39", "+33", "+46", "+30", "+41", "+351", "+31", "+43", "+385", "+353", "+32", "+47", "+45", "+354", "+90", "+966", "+974", "+968", "+20", "+212", "+960", "+94", "+977", "+975", "+66", "+62", "+84", "+60", "+65", "+63", "+81", "+230", "+248", "+27", "+254", "+255", "+52", "+55", "+61", "+64"];

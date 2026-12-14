@@ -9,13 +9,13 @@ export function FinalCta({ image, waTopic }: { image: string; waTopic: string })
       <SiteImage src={image} alt="" fill sizes="100vw" className="-z-2 object-cover" />
       <div className={`${WRAP} reveal flex flex-col items-center gap-6 py-18`}>
         <h2 className="max-w-[780px] text-[clamp(28px,6.4vw,46px)]">
-          Free 15-minute strategy call.
+          15-minute strategy call.
           <br />
           No sales pitch.
         </h2>
         <div className="flex flex-wrap justify-center gap-3 max-xs:*:w-full">
           <ButtonLink href="#form" iconAfter="ar">
-            Book my free call
+            Book my call
           </ButtonLink>
           <ButtonLink variant="whatsapp" icon="wa" href={whatsappUrl(waTopic)}>
             WhatsApp us
