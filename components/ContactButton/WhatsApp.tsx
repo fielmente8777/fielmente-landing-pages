@@ -5,15 +5,17 @@ import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { PHONE, whatsappUrl } from "@/content/site";
 
 /**
- * Floating contact buttons on every landing page: call at bottom left, WhatsApp at bottom right.
+ * Floating contact buttons on every landing page: call at bottom left, WhatsApp stacked just above it.
  * The ids and classes (call-button, whatsapp-button) are used by tracking, so keep them.
- * Landing pages have no SalesIQ chat; it runs only on the main website (fielmente.com).
+ * Both sit on the left because the Eazbot chat widget (components/eazbot/Eazbot.tsx) takes the bottom right.
  */
 export default function Whatsapp({ topics }: { topics: Record<string, string> }) {
   const pathname = usePathname();
   const slug = pathname.split("/").filter(Boolean)[0] || "";
   const whatsappHref = whatsappUrl(topics[slug] || "");
   const bottom = { bottom: "max(1rem, env(safe-area-inset-bottom))" };
+  // 3rem button + 0.75rem gap above the call button
+  const aboveCall = { bottom: "calc(max(1rem, env(safe-area-inset-bottom)) + 3.75rem)" };
 
   return (
     <>
@@ -34,8 +36,8 @@ export default function Whatsapp({ topics }: { topics: Record<string, string> })
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
         title="Chat on WhatsApp"
-        style={bottom}
-        className="whatsapp-button fixed right-4 lg:right-10 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-green-500 text-white shadow-2xl transition-colors hover:bg-green-600 focus-visible:ring-2 focus-visible:ring-[#F26633] focus-visible:ring-offset-2"
+        style={aboveCall}
+        className="whatsapp-button fixed left-4 lg:left-10 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-green-500 text-white shadow-2xl transition-colors hover:bg-green-600 focus-visible:ring-2 focus-visible:ring-[#F26633] focus-visible:ring-offset-2"
       >
         <FaWhatsapp size={29} aria-hidden="true" />
       </a>

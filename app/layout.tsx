@@ -6,6 +6,7 @@ import { SITE_URL } from "@/content/site";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
+import Eazbot from "@/components/eazbot/Eazbot";
 import "./globals.css";
 
 const contactTopics = Object.fromEntries(pages.map((page) => [page.slug, page.waTopic]));
@@ -137,6 +138,7 @@ export default function RootLayout({
         <GooglePartnerBadge />
         <Whatsapp topics={contactTopics} />
         <GlobalLeadPopup topics={contactTopics} />
+        <Eazbot />
       </body>
     </html>
   );
