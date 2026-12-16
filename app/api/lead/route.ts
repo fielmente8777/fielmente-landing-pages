@@ -43,7 +43,7 @@ async function turnstilePasses(token: string, ip: string): Promise<boolean> {
 }
 
 // Same Eazotel CRM endpoint and domain the fielmente.com forms post to.
-const CRM_URL = process.env.CRM_ENDPOINT ?? "https://nexon.eazotel.com/eazotel/addcontacts";
+const CRM_URL = process.env.CRM_ENDPOINT ?? "https://gn.eazotel.com/api/v1/public/leads";
 const CRM_DOMAIN = process.env.CRM_DOMAIN ?? "fielmente";
 
 function text(value: unknown, max: number) {
@@ -56,7 +56,7 @@ function reply(ok: boolean, status = 200) {
 
 /**
  * Saves a landing-page lead in the Eazotel CRM. Responds { ok: true } only after
- * the CRM confirms (Status: true), so the page never thanks a visitor (or fires a
+ * the CRM confirms (success: true), so the page never thanks a visitor (or fires a
  * conversion) for a lead that was not saved.
  */
 export async function POST(request: Request) {
@@ -102,19 +102,19 @@ export async function POST(request: Request) {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
-        Domain: CRM_DOMAIN,
-        Name: name,
+        domain: CRM_DOMAIN,
+        name: name,
         email,
-        Contact: countryCode + phone,
-        Description: `Landing page: ${pageName} (lp.fielmente.com${pagePath})` + (body.formPurpose === "audit" ? "\n" + text(body.description, 1500) : ""),
-        created_from: "webform",
-        source_url: text(body.sourceUrl, 2000),
+        phone: countryCode + phone,
+        message: `Landing page: ${pageName} (lp.fielmente.com${pagePath})` + (body.formPurpose === "audit" ? "\n" + text(body.description, 1500) : ""),
+        source: "webform",
+        sourceUrl: text(body.sourceUrl, 2000),
       }),
       signal: AbortSignal.timeout(10_000),
     });
-    const data = (await res.json().catch(() => null)) as { Status?: unknown; message?: unknown } | null;
-    if (res.ok && data?.Status) return reply(true);
-    console.error("CRM did not save lead", res.status, data?.message);
+    const data = (await res.json().catch(() => null)) as { success?: unknown; error?: { message?: unknown } } | null;
+    if (res.ok && data?.success) return reply(true);
+    console.error("CRM did not save lead", res.status, data?.error?.message);
     recentPhones.delete(fullPhone);
   } catch (error) {
     console.error("CRM request failed", error);

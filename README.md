@@ -47,7 +47,7 @@ All copy lives in `content/pages.ts`, one entry per page. A page is a hero (with
 ## Lead form
 
 The form posts to `/api/lead` (`app/api/lead/route.ts`), which saves the lead in the Eazotel CRM at
-`https://nexon.eazotel.com/eazotel/addcontacts` with `Domain: "fielmente"`, the same endpoint the fielmente.com forms use.
+`https://gn.eazotel.com/api/v1/public/leads` with `domain: "fielmente"`, the same endpoint the fielmente.com forms use.
 The visitor sees "Thank you" and the `generate_lead` GTM event fires **only after the CRM confirms** the lead. On failure the form shows an error and keeps what the visitor typed.
 
 Each lead includes the name, email, phone with country code, the landing page name and the full page URL (with any UTM/gclid parameters) as `source_url`.
@@ -58,7 +58,7 @@ Optional environment variables (for testing against another CRM account):
 
 | Variable | Default |
 | --- | --- |
-| `CRM_ENDPOINT` | `https://nexon.eazotel.com/eazotel/addcontacts` |
+| `CRM_ENDPOINT` | `https://gn.eazotel.com/api/v1/public/leads` |
 | `CRM_DOMAIN` | `fielmente` |
 
 ## Tracking
