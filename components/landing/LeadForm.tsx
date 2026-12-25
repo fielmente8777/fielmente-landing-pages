@@ -6,6 +6,7 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { pushEvent } from "@/lib/analytics";
 import { COUNTRY_CODES, normalisePhone, type LeadRequest } from "@/lib/lead";
 import FormShield from "@/components/FormShield";
+import useVisitorCode from "@/hooks/useVisitorCode";
 import { HONEYPOT_FIELD, STARTED_FIELD } from "@/lib/leadGuard";
 import { whatsappFollowUpUrl, whatsappUrl } from "@/content/site";
 
@@ -33,6 +34,10 @@ export function LeadForm({
   const phoneId = useId();
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [sent, setSent] = useState<Sent | null>(null);
+  // The visitor's own country code, until they pick another one.
+  const [pickedCode, setPickedCode] = useState<string | null>(null);
+  const visitorCode = useVisitorCode();
+  const code = pickedCode ?? visitorCode ?? COUNTRY_CODES[0];
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -189,9 +194,11 @@ export function LeadForm({
                 className={`${control} select-chevron w-[88px] flex-none pr-[26px] pl-3`}
                 name="cc"
                 aria-label="Country code"
+                value={code}
+                onChange={(e) => setPickedCode(e.target.value)}
               >
-                {COUNTRY_CODES.map((code) => (
-                  <option key={code}>{code}</option>
+                {COUNTRY_CODES.map((option) => (
+                  <option key={option}>{option}</option>
                 ))}
               </select>
               <input
@@ -201,7 +208,7 @@ export function LeadForm({
                 type="tel"
                 inputMode="tel"
                 autoComplete="tel-national"
-                placeholder="98XXXXXXXX"
+                placeholder={code === "+91" ? "98XXXXXXXX" : "Phone number"}
                 pattern="[0-9 ]{7,15}"
                 required
                 onInput={(e) => e.currentTarget.setCustomValidity("")}

@@ -80,7 +80,9 @@ export default function FormShield() {
           <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" defaultValue="" />
         </label>
       </div>
-      <input ref={started} type="hidden" name={STARTED_FIELD} defaultValue="" />
+      {/* No defaultValue: React would put it back on every re-render, wiping the start time, and /api/lead
+          would then drop a real lead as a bot. */}
+      <input ref={started} type="hidden" name={STARTED_FIELD} />
       {/* Turnstile box: a full-width last row, so it never takes a column of a one-line form. */}
       {SITE_KEY && <div ref={box} className="empty:hidden" style={{ gridColumn: "1 / -1", order: 99, width: "100%" }} />}
     </>
