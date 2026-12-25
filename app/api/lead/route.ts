@@ -76,7 +76,7 @@ export async function POST(request: Request) {
   const name = text(body.name, 100);
   const email = text(body.email, 200);
   const countryCode = text(body.countryCode, 5);
-  const phone = (body.formPurpose === "audit" ? /^\+\d{1,4}$/.test(countryCode) : (COUNTRY_CODES as readonly string[]).includes(countryCode))
+  const phone = (body.formPurpose === "audit" ? /^\+\d{1,4}$/.test(countryCode) : COUNTRY_CODES.includes(countryCode))
     ? normalisePhone(countryCode, text(body.phone, 40))
     : null;
   if (!name || (!(body.formPurpose === "audit" && !email) && !EMAIL_PATTERN.test(email)) || !phone) return reply(false, 400);
