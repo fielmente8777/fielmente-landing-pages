@@ -1,6 +1,8 @@
 // Shared by the browser form and the /api/lead route so both apply the same rules.
+import { AUDIT_CODES } from "@/lib/auditOffer";
 
-export const COUNTRY_CODES = ["+91", "+971", "+44", "+1", "+61"] as const;
+/** Same codes as the audit form, so visitors from every country we advertise in can pick theirs. */
+export const COUNTRY_CODES: readonly string[] = AUDIT_CODES;
 
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
