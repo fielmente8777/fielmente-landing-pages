@@ -5,12 +5,17 @@ import AuditShield from "./AuditShield";
 import { submitAudit } from "@/lib/auditSubmit";
 import { AUDIT_CODES, auditEvent, auditProblem, type AuditOffer, type AuditSubmission } from "@/lib/auditOffer";
 import { markLeadSubmitted } from "@/lib/leadPrompt";
+import useVisitorCode from "@/hooks/useVisitorCode";
 
 export default function AuditForm({ offer, initialCode = "+91", country = "", onDone }: { offer: AuditOffer; initialCode?: string; country?: string; onDone: () => void }) {
   const id = useId();
   const startedAt = useRef(0);
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [error, setError] = useState("");
+  // The visitor's own country code, until they pick another one. A page made for one country keeps its code.
+  const [pickedCode, setPickedCode] = useState<string | null>(null);
+  const visitorCode = useVisitorCode();
+  const phoneCode = pickedCode ?? (country ? null : visitorCode) ?? initialCode;
   useEffect(() => { startedAt.current = Date.now(); }, []);
 
   async function send(event: FormEvent<HTMLFormElement>) {
@@ -50,7 +55,7 @@ export default function AuditForm({ offer, initialCode = "+91", country = "", on
       <label>Your name<input name="name" autoComplete="name" placeholder="Full name" minLength={2} maxLength={80} required /></label>
       <label htmlFor={`${id}-phone`}>Phone / WhatsApp number</label>
       <div style={{ display: "flex", gap: 8, marginTop: -7, marginBottom: 14 }}>
-        <select name="countryCode" aria-label="Country code" defaultValue={initialCode} style={{ width: 90, flexShrink: 0 }}>
+        <select name="countryCode" aria-label="Country code" value={phoneCode} onChange={(e) => setPickedCode(e.target.value)} style={{ width: 90, flexShrink: 0 }}>
           {(AUDIT_CODES.includes(initialCode) ? AUDIT_CODES : [initialCode, ...AUDIT_CODES]).map(code => <option key={code}>{code}</option>)}
         </select>
         <input id={`${id}-phone`} name="phone" type="tel" inputMode="tel" autoComplete="tel-national" placeholder="Phone number" style={{ minWidth: 0 }} required />

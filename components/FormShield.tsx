@@ -33,7 +33,7 @@ function loadTurnstile(): Promise<void> {
 
 /**
  * Put inside every lead <form>. Adds:
- * - a hidden "company website" field people never see (bots fill it in and are dropped),
+ * - a hidden field people never see (bots fill it in and are dropped),
  * - the time the form appeared (forms sent within 3 seconds are bots),
  * - Cloudflare Turnstile, only when NEXT_PUBLIC_TURNSTILE_SITE_KEY is set. It is invisible for most
  *   visitors and only asks for a click when the visitor looks automated.
@@ -76,11 +76,25 @@ export default function FormShield() {
     <>
       <div aria-hidden="true" style={{ position: "absolute", left: -10000, top: "auto", width: 1, height: 1, overflow: "hidden" }}>
         <label>
-          Company website
-          <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" defaultValue="" />
+          Leave this empty
+          {/* The data attributes tell 1Password, LastPass, Bitwarden, Dashlane and Proton Pass to skip it. */}
+          <input
+            type="text"
+            name={HONEYPOT_FIELD}
+            tabIndex={-1}
+            autoComplete="off"
+            defaultValue=""
+            data-1p-ignore=""
+            data-lpignore="true"
+            data-bwignore=""
+            data-form-type="other"
+            data-protonpass-ignore="true"
+          />
         </label>
       </div>
-      <input ref={started} type="hidden" name={STARTED_FIELD} defaultValue="" />
+      {/* No defaultValue: React would put it back on every re-render, wiping the start time, and /api/lead
+          would then drop a real lead as a bot. */}
+      <input ref={started} type="hidden" name={STARTED_FIELD} />
       {/* Turnstile box: a full-width last row, so it never takes a column of a one-line form. */}
       {SITE_KEY && <div ref={box} className="empty:hidden" style={{ gridColumn: "1 / -1", order: 99, width: "100%" }} />}
     </>

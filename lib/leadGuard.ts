@@ -1,8 +1,12 @@
 // Bot checks shared by the website forms (in the browser) and the /api/lead route (on the server).
 // Same rules as fielmente.com (fielmente-july src/lib/leadGuard.ts).
 
-/** Hidden field that people never see or fill in. Bots that fill every input fill this one too. */
-export const HONEYPOT_FIELD = "company_website";
+/**
+ * Hidden field that people never see or fill in. Bots that fill every input fill this one too.
+ * The name and label must not look like contact details: Chrome's autofill and password managers ignore
+ * autocomplete="off", and can fill the old "Company website" field for real visitors, who are then dropped.
+ */
+export const HONEYPOT_FIELD = "leave_empty";
 /** Hidden field holding the time the form appeared (ms since epoch), set by <FormShield />. */
 export const STARTED_FIELD = "form_started_at";
 
