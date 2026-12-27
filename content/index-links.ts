@@ -13,4 +13,5 @@ export const indexLinks: { href: string; label: string }[] = [
   { href: "/branding", label: "Hotel & Restaurant Branding Agency in India" },
   { href: "/revenue-management", label: "Hotel Revenue Management Company in India" },
   { href: "/hotel-crm", label: "Hotel CRM & WhatsApp AI Sales Agent" },
+  { href: "/international", label: "International Hotel Marketing Agency — Ads, SEO & OTA by Market" },
 ];
