@@ -74,7 +74,7 @@ export function LeadForm({
       pageName,
       pagePath: window.location.pathname,
       sourceUrl: window.location.href,
-      company: get("company") || get(HONEYPOT_FIELD),
+      company: get(HONEYPOT_FIELD),
       elapsedMs: Number(get(STARTED_FIELD)) ? Date.now() - Number(get(STARTED_FIELD)) : -1,
       turnstileToken: get("cf-turnstile-response") || undefined,
     };
@@ -229,20 +229,6 @@ export function LeadForm({
           </label>
           {/* Honeypot: off-screen and skipped by keyboard and screen readers. */}
           <FormShield />
-          <div
-            aria-hidden="true"
-            className="absolute left-[-9999px] h-px w-px overflow-hidden"
-          >
-            <label>
-              Company
-              <input
-                name="company"
-                type="text"
-                tabIndex={-1}
-                autoComplete="off"
-              />
-            </label>
-          </div>
           <Button
             type="submit"
             className="mt-1 w-full"

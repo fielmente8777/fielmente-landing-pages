@@ -50,6 +50,18 @@ function text(value: unknown, max: number) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
+/** Pretends success so bots move on, and logs enough to tell a bot from a real visitor later. */
+function dropped(reason: string, body: Record<string, unknown>, request: Request) {
+  const url = text(body.sourceUrl, 2000);
+  const page = text(body.pagePath, 100);
+  const fromAd = /[?&](gclid|gbraid|wbraid)=/.test(url);
+  const phone = (text(body.countryCode, 5) + text(body.phone, 40)).replace(/\d(?=\d{3})/g, "•");
+  const country = request.headers.get("x-vercel-ip-country") || "?";
+  const agent = (request.headers.get("user-agent") || "none").slice(0, 160);
+  console.warn(`[lead] dropped (${reason}) ${phone} page=${page} ad=${fromAd} ms=${Number(body.elapsedMs)} country=${country} agent=${agent}`);
+  return reply(true);
+}
+
 function reply(ok: boolean, status = 200) {
   return Response.json({ ok }, { status });
 }
@@ -68,10 +80,10 @@ export async function POST(request: Request) {
   }
 
   // Honeypot field is invisible to people; pretend success so bots move on.
-  if (text(body.company, 200)) return reply(true);
+  if (text(body.company, 200)) return dropped("honeypot", body, request);
   // Forms sent within 3 seconds of appearing (or with no timing at all) are bots.
-  if (typeof body.elapsedMs !== "number" || body.elapsedMs < MIN_FILL_MS) return reply(true);
-  if (looksRandomMessage(text(body.description, 1500))) return reply(true);
+  if (typeof body.elapsedMs !== "number" || body.elapsedMs < MIN_FILL_MS) return dropped("too fast", body, request);
+  if (looksRandomMessage(text(body.description, 1500))) return dropped("random message", body, request);
 
   const name = text(body.name, 100);
   const email = text(body.email, 200);
@@ -87,9 +99,9 @@ export async function POST(request: Request) {
   const now = Date.now();
   prune(now);
   const fullPhone = countryCode + phone;
-  if (recentPhones.has(fullPhone)) return reply(true);
+  if (recentPhones.has(fullPhone)) return dropped("duplicate", body, request);
   const ipTimes = recentByIp.get(ip) ?? [];
-  if (ipTimes.length >= MAX_PER_IP) return reply(true);
+  if (ipTimes.length >= MAX_PER_IP) return dropped("too many from one IP", body, request);
   if (!(await turnstilePasses(text(body.turnstileToken, 4000), ip))) return reply(false, 400);
   recentPhones.set(fullPhone, now);
   recentByIp.set(ip, [...ipTimes, now]);
