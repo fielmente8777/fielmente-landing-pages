@@ -2,6 +2,8 @@ import type { LandingPage } from "@/content/types";
 import { SiteImage, widthAtHeight } from "@/components/ui/SiteImage";
 import { IMAGE_SIZES } from "@/content/images";
 import { LeadForm } from "./LeadForm";
+import { ButtonLink } from "@/components/ui/Button";
+import { whatsappUrl } from "@/content/site";
 import { WRAP } from "./shared";
 
 const rise = "animate-rise";
@@ -58,6 +60,18 @@ export function Hero({ page, pageName }: { page: LandingPage; pageName: string }
               </span>
             ))}
           </div>
+          {hero.whatsappCta && (
+            <div className={rise} style={delay(4)}>
+              <ButtonLink
+                variant="whatsapp"
+                href={whatsappUrl(page.waTopic)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {hero.whatsappCta}
+              </ButtonLink>
+            </div>
+          )}
           {hero.badges && (
             <div className={`${rise} flex flex-wrap gap-2.5`} style={delay(4)}>
               {hero.badges.map((badge) => (
@@ -76,7 +90,7 @@ export function Hero({ page, pageName }: { page: LandingPage; pageName: string }
             </div>
           )}
         </div>
-        <LeadForm title={hero.form.title} button={hero.form.button} waTopic={page.waTopic} pageName={pageName} />
+<LeadForm title={hero.form.title} button={hero.form.button} waTopic={page.waTopic} pageName={pageName} />
       </div>
     </section>
   );

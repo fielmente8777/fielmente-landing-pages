@@ -118,6 +118,8 @@ export type LandingPage = {
     subtitle: string;
     chips: string[];
     badges?: ImageRef[];
+    /** Optional WhatsApp button under the chips (label text). */
+    whatsappCta?: string;
     form: { title: string; button: string };
   };
   sections: Section[];
