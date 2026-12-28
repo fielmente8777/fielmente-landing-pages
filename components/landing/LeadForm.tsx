@@ -58,8 +58,8 @@ export function LeadForm({
 
       phoneInput.setCustomValidity(
         countryCode === "+91"
-          ? "Enter a 10-digit mobile number."
-          : "Enter a valid phone number.",
+          ? "Check the country code, or enter a 10-digit mobile number."
+          : "Check the country code and enter your phone number.",
       );
 
       phoneInput.reportValidity();
@@ -195,7 +195,12 @@ export function LeadForm({
                 name="cc"
                 aria-label="Country code"
                 value={code}
-                onChange={(e) => setPickedCode(e.target.value)}
+                onChange={(e) => {
+                  setPickedCode(e.target.value);
+                  // Clear an error left by the previous code, or the browser keeps blocking the form.
+                  const phone = e.currentTarget.form?.elements.namedItem("phone");
+                  if (phone instanceof HTMLInputElement) phone.setCustomValidity("");
+                }}
               >
                 {COUNTRY_CODES.map((option) => (
                   <option key={option}>{option}</option>
@@ -209,7 +214,6 @@ export function LeadForm({
                 inputMode="tel"
                 autoComplete="tel-national"
                 placeholder={code === "+91" ? "98XXXXXXXX" : "Phone number"}
-                pattern="[0-9 ]{7,15}"
                 required
                 onInput={(e) => e.currentTarget.setCustomValidity("")}
               />

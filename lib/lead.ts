@@ -9,10 +9,18 @@ export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /**
  * Digits-only phone number, or null when it is not valid for the country.
  * India: a 10-digit mobile (a leading 0 is dropped). Elsewhere: 7 to 15 digits,
- * so Gulf and other short numbers are accepted.
+ * so Gulf and other short numbers are accepted. Spaces, dashes, dots and brackets are fine.
+ * People often type the country code again ("+44 7123…" or "0044 7123…"): it is kept once,
+ * and a number typed with a different country's code is refused.
  */
 export function normalisePhone(countryCode: string, raw: string): string | null {
   let digits = raw.replace(/\D/g, "");
+  if (/^[\s(]*(\+|00)/.test(raw)) {
+    const code = countryCode.replace(/\D/g, "");
+    digits = digits.replace(/^00/, "");
+    if (!digits.startsWith(code)) return null;
+    digits = digits.slice(code.length);
+  }
   if (countryCode === "+91") {
     if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
     return digits.length === 10 ? digits : null;
