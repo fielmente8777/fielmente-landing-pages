@@ -31,10 +31,13 @@ export default function AuditForm({ offer, initialCode = "+91", country = "", on
     try {
       const result = await submitAudit(data);
       if (!result.ok) throw new Error(result.message || "We couldn't save your request. Please try again.");
-      auditEvent("generate_lead", offer.topic);
-      auditEvent("audit_form_submit_success", offer.topic);
-      const pixel = (window as typeof window & { oaiq?: (...args: unknown[]) => void }).oaiq;
-      pixel?.("measure", "lead_created", { type: "customer_action" });
+      // Not saved = a blocked bot or a repeat of the same number: no conversion.
+      if (result.saved) {
+        auditEvent("generate_lead", offer.topic);
+        auditEvent("audit_form_submit_success", offer.topic);
+        const pixel = (window as typeof window & { oaiq?: (...args: unknown[]) => void }).oaiq;
+        pixel?.("measure", "lead_created", { type: "customer_action" });
+      }
       markLeadSubmitted();
       setStatus("success");
     } catch (failure) {

@@ -66,10 +66,15 @@ function reply(ok: boolean, status = 200) {
   return Response.json({ ok }, { status });
 }
 
+/** `saved` tells the page this is a real lead: only then does it count a conversion. */
+function savedReply() {
+  return Response.json({ ok: true, saved: true });
+}
+
 /**
- * Saves a landing-page lead in the Eazotel CRM. Responds { ok: true } only after
- * the CRM confirms (success: true), so the page never thanks a visitor (or fires a
- * conversion) for a lead that was not saved.
+ * Saves a landing-page lead in the Eazotel CRM. Responds { ok: true, saved: true } only after
+ * the CRM confirms (success: true). A dropped bot or duplicate gets { ok: true } without `saved`,
+ * so the page thanks the sender but does not count a conversion in Google Ads.
  */
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
@@ -125,7 +130,7 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(10_000),
     });
     const data = (await res.json().catch(() => null)) as { success?: unknown; error?: { message?: unknown } } | null;
-    if (res.ok && data?.success) return reply(true);
+    if (res.ok && data?.success) return savedReply();
     console.error("CRM did not save lead", res.status, data?.error?.message);
     recentPhones.delete(fullPhone);
   } catch (error) {
