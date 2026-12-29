@@ -91,6 +91,7 @@ export function LeadForm({
 
       const result = (await res.json().catch(() => null)) as {
         ok?: boolean;
+        saved?: boolean;
       } | null;
 
       if (!res.ok || !result?.ok) {
@@ -99,17 +100,22 @@ export function LeadForm({
 
       markLeadSubmitted();
 
-      // Redirect the new tab after successful submission.
-      if (thankYouTab && !thankYouTab.closed) {
-        thankYouTab.location.href = "/thank-you";
-      }
+      if (result.saved) {
+        // Redirect the new tab after successful submission.
+        if (thankYouTab && !thankYouTab.closed) {
+          thankYouTab.location.href = "/thank-you";
+        }
 
-      // Fire conversion event only after the lead is saved.
-      pushEvent({
-        event: "generate_lead",
-        form_page: window.location.pathname,
-        form_name: pageName,
-      });
+        // Fire conversion event only after the lead is saved.
+        pushEvent({
+          event: "generate_lead",
+          form_page: window.location.pathname,
+          form_name: pageName,
+        });
+      } else {
+        // A blocked bot or a repeat of the same number: no conversion.
+        thankYouTab?.close();
+      }
 
       setSent({
         firstName: lead.name.split(" ")[0],
